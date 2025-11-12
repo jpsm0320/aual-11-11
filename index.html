@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <script>
+
+        const tempoInput = prompt('Quantos anos de tempo de casa? (ex: 3)');
+        let tempoDeCasa = parseFloat(tempoInput);
+        if (isNaN(tempoDeCasa) || tempoDeCasa < 0) {
+            tempoDeCasa = 0;
+        }
+
+        const metaInput = prompt('Meta batida? (s para sim, n para não)');
+        const metaBatida = metaInput && ['s', 'sim',].includes(metaInput.trim().toLowerCase());
+
+        const produtoInput = prompt('Produto mais vendido (eletronicos, vestuario, alimentos, moveis):', 'eletronicos');
+        const produtoMaisVendido = produtoInput ? produtoInput.trim().toLowerCase() : '';
+
+        let bonusTotal = 0;
+
+        if (tempoDeCasa < 1) {
+            bonusTotal += 100;
+        } else if (tempoDeCasa >= 1 && tempoDeCasa <= 3) {
+            bonusTotal += 200;
+        } else if (tempoDeCasa > 3) {
+            bonusTotal += 300;
+        }
+        if (metaBatida) {
+            bonusTotal += 500;
+        }
+        switch (produtoMaisVendido) {
+            case 'eletronicos':
+                bonusTotal += 300;
+                break;
+            case 'vestuario':
+                bonusTotal += 200;
+                break;
+            case 'alimentos':
+                bonusTotal += 100;
+                break;
+            case 'moveis':
+                bonusTotal += 400;
+                break;
+            default:
+                bonusTotal += 0;
+        }
+        alert(`O bônus total do funcionário é R$ ${bonusTotal},00`);
+    </script>
